@@ -22,10 +22,10 @@ Give the user a ranked list of priority accounts with the reason for each. Optio
 Call `get_top_priority_accounts`.
 
 - Syft re-prioritizes accounts weekly. The default window (about the last 10 days) covers the latest run. If the user named a window, set `since` and `until`.
-- Default `limit` is 20. If the user asked for a number, request that many.
-- Fetch one page. Only follow `next_cursor` if the user asks for more.
+- Default `limit` is 20. If the user asked for a number, request that many, up to 100 per page.
+- Fetch one page. Follow `next_cursor` only if the user asked for more than 100 or asks for more.
 
-If the result is empty, say so plainly and suggest widening the window. Do not treat empty as "no accounts are a priority"; it means none were detected in that window.
+If the result is empty, retry once with `since` one week earlier and tell the user you widened the window. If it is still empty, say so plainly. Do not treat empty as "no accounts are a priority"; it means none were detected in that window.
 
 If the call returns a permission or setup error, relay its message. It says who to contact.
 
@@ -48,7 +48,7 @@ If the user asked for the value proposition, include it as a column.
 Ask which the user wants:
 
 1. **Go deeper on one account**: pass its `syft_account_id` to `get_account_priority_history` for how its score changed, and `get_account_relevant_context` for recent coverage.
-2. **Find people there**: `search_contacts`, passing the account's `account_domain` as `company_domain`. Search is free. Enrichment (`enrich_contacts`) spends credits: name the contacts, get approval, then call with their `syft_contact_ids` and `confirm=true`.
+2. **Find people there**: `search_contacts`, passing the account's `account_domain` as `company_domain` plus a person's `name`, job `titles`, or both; ask the user which if they gave neither. Search is free. Enrichment (`enrich_contacts`) spends credits: name the contacts, get approval, then call with their `syft_contact_ids` and `confirm=true`.
 3. **See more accounts**: fetch the next page.
 4. **Change the window**: re-run with different `since` and `until`.
 

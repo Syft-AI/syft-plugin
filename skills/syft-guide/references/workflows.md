@@ -79,7 +79,7 @@ Goal: learn how many opportunities Syft flagged first, and how early.
 When: weekly or monthly. Limit to opportunities created in the last one to two weeks unless the user wants a longer look.
 
 1. Pull the opportunity list from the CRM for the period.
-2. For each opportunity, `search_accounts` by domain to get its `syft_account_id`, then `get_account_priority_history`. This is one call per opportunity and cheaper than paging through the whole priority list.
+2. For each opportunity, `search_accounts` by domain to get its `syft_account_id`, then `get_account_priority_history`.
 3. Compare the earliest `detected_at` in the history with the opportunity's created date.
 4. Report: how many opportunities were priority accounts first, how many were not, and any common themes.
 
