@@ -94,16 +94,18 @@ In Cursor, open **Settings** › **MCP** and add a server named `syft` with that
 | `get_top_priority_accounts` | Accounts Syft rates a priority, ranked by score, with a rationale, the value proposition to lead with, and evidence that is checked for accuracy, filtered for relevance, and cited so you can verify it |
 | `get_account_priority_history` | How one account's priority score has changed over time |
 | `get_account_relevant_context` | Source documents about one account that Syft judged relevant to what you sell |
-| `search_accounts` | Look up a company by name or domain |
+| `get_account_events` | Recent developments at one account, newest first, each with its supporting sources |
+| `search_accounts` | Look up a company by its website domain |
 | `search_contacts` | People at one company, up to 25 |
 | `enrich_contacts` | Email, LinkedIn, and work history for 1 to 5 contacts. Spends credits; requires confirmation |
+| `get_workspace_setup` | The products, customer stories, and qualification signals set up for your workspace. Admins only |
 | `whoami` | The connected user, workspace, and role |
 
-Reps see their territory. Managers and admins see the whole workspace, including accounts Syft found that nobody is tracking yet.
+In the priority list, reps see their assigned accounts. Managers and admins see the whole workspace, including accounts Syft found that nobody is tracking yet. Account history, context, and events are not limited to a rep's assigned accounts.
 
 ## Support and policies
 
-- Documentation: https://www.syftai.com/docs/mcp
+- Documentation: https://docs.syftai.com
 - Support: support@syftai.com
 - Privacy policy: https://www.syftai.com/legal/privacy
 - Terms of service: https://www.syftai.com/legal/terms

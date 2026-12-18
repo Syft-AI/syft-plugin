@@ -9,7 +9,7 @@ Each play has a goal and a suggested cadence. Cadences are recommendations; the 
 Goal: bring Syft's evidence into work the user is already doing on one account.
 When: any time the user is preparing outreach, a call, or a deal review for a named company, if they want it.
 
-1. `search_accounts` by name or domain to get its `syft_account_id`.
+1. `search_accounts` by the company's website domain to get its `syft_account_id`.
 2. `get_account_priority_history` for the current score and how it changed.
 3. `get_account_relevant_context` for recent coverage (default 7 days; widen to 30 if empty).
 4. Use the rationale, value proposition, and evidence as context for the task. If there is no score, say so and continue without it.
